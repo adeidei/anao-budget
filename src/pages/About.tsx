@@ -58,6 +58,15 @@ function AboutView({ scope, overview }: { scope: ScopeResult; overview: Overview
         </p>
       </PageHead>
 
+      <section className="section" lang="fil" aria-labelledby="gabay">
+        <h2 id="gabay" className="section-h">Paano basahin ang badyet</h2>
+        <p>Makikita rito ang mga proyektong bumabanggit sa {shortNameOf(config)} sa pambansang badyet.
+          May mga kalsadang ipinangalan sa dalawang bayan. Tingnan ang lokasyon ng mismong bahagi ng kalsada sa pamagat o sa dokumento.</p>
+        <p>Para sa 2027, ihambing ang mungkahing badyet (NEP) at ang bersiyon ng Kamara para sa parehong proyekto.
+          Para sa 2020–2026, ang halaga ay ang pinahintulutang gastusin sa bawat taon.</p>
+        <p>Para sa aktuwal na ginastos o sa sariling badyet ng munisipyo, tingnan ang mga ulat ng paggastos o ang lokal na ordinansa sa badyet.</p>
+      </section>
+
       <section className="section" aria-labelledby="q-h">
         <h2 id="q-h" className="section-h">The questions this portal asks</h2>
         <div className="table queries" role="table" aria-label="Queries">

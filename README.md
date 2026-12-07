@@ -1,38 +1,26 @@
-# Transparency Portal
+# Anao Budget Transparency Portal
 
-A small, forkable website that shows citizens **every FY 2027 budget project** for one
-LGU (province, city or municipality) or one DPWH district engineering office: what the
-NEP gave it, what the House bill (House Bill 10858) gives it, what was added or dropped,
-and the page of the source document each figure is on. Beside it, the **enacted budgets
-of 2020 to 2026** for the same area: each DPWH office's budget year by year, and every
-program or project in any department whose name names the place.
+This portal shows FY 2027 national budget proposals and 2020–2026 enacted appropriations
+whose published titles name Anao, Tarlac. It includes the Tarlac 1st District card.
+A road can serve more than one town. Its entry shows the published amount for the
+whole line. The About page lists exclusions and explains each one.
 
-<p align="center">
-  <img src="docs/poster/create-your-own-transparency-portal-1080x1080.png" alt="Create your own transparency portal: for your LGU or DPWH district office. A sample portal for the Province of Bohol, and three steps: fork, run npm run setup, deploy." width="540">
-</p>
+The portal uses the [BetterGov.ph Budget API](https://budget.bettergov.ph/docs)
+and the [transparency portal template](https://github.com/bettergovph/transparency-portal).
 
-**See a sample:** [transparency-portal.bettergov.workers.dev](https://transparency-portal.bettergov.workers.dev),
-the Province of Bohol, built from this repository as it is.
+## Run locally
 
-It has no backend and no database. Everything comes from the public
-[BetterGov.ph Budget API](https://budget.bettergov.ph/docs), the same data behind
-[budget.bettergov.ph](https://budget.bettergov.ph/hgab/2027/overview). Build it once and
-host the static files anywhere: Cloudflare, Vercel, Netlify, GitHub Pages or a plain web
-server.
-
-## Five minutes to your own portal
+Use Node.js 24 and run these commands from the repository root.
 
 ```bash
-git clone https://github.com/bettergovph/transparency-portal my-portal
-cd my-portal
-npm install
-npm run setup     # pick your province, city, municipality or DPWH office
-npm run check     # counts every query against the live API
-npm run dev       # http://localhost:5132
+npm ci
+npm run check
+npm run dev
 ```
 
-`npm run setup` asks a few questions, looks up exact names and ids in the API, and
-writes `portal.config.ts`. That file is the only one a fork needs to change.
+Open [the local portal](http://localhost:5132). To build the static site, run
+`npm run build`. GitHub Actions runs lint, builds the site and checks the configured
+municipality against the live API on pull requests, pushes to main and Mondays.
 
 ## What the portal shows
 

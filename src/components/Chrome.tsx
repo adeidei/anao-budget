@@ -7,6 +7,8 @@ import { NATIONAL_URL, SOURCE_CODE_URL } from '../lib/links';
 
 const BETTERGOV_LOGO = '/brand/bettergov-horizontal-primary.png';
 
+const nearbyTowns = ['Cuyapo', 'Guimba', 'Nampicuan', 'Talugtug'];
+
 const NAV = [
   { to: '/', hash: '', label: '2027 projects' },
   { to: '/', hash: '#offices', label: 'Offices and districts' },
@@ -127,6 +129,12 @@ export function Footer() {
             <a href={SOURCE_CODE_URL} target="_blank" rel="noopener">Fork this portal for your LGU or DPWH office ↗</a>
           </li>
         </ul>
+        <nav className="nearby-portals" aria-label="Nearby budget portals">
+          <span className="label">Nearby budget portals</span>
+          {nearbyTowns.filter((town) => town.toLowerCase() !== config.id).map((town) => (
+            <a key={town} href={`https://${town.toLowerCase()}-budget.vercel.app`}>{town}</a>
+          ))}
+        </nav>
       </div>
     </footer>
   );
