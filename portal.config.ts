@@ -5,6 +5,7 @@ export default defineConfig({
   kind: 'municipality',
   name: 'Anao Budget Transparency Portal',
   shortName: 'Anao',
+  siteUrl: 'https://anao-budget.vercel.app',
   operator: { name: 'Independent community project' },
   scope: {
     places: [{ label: 'Anao', region: 'III' }],
